@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: studylock-backend
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 300000   # 5 min TTL for generated questions
+
+server:
+  port: 8080
+
+claude:
+  api:
+    key: ${CLAUDE_API_KEY}
+    url: https://api.anthropic.com/v1/messages
+  model: claude-sonnet-4-20250514
+
+firebase:
+  service-account-base64: ${FIREBASE_SERVICE_ACCOUNT_BASE64}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
